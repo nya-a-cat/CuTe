@@ -1,6 +1,7 @@
 module Main (main) where
 
 import Control.Monad (forM_, unless)
+import Data.List (sort)
 import NVIDIA.CuTe
 import System.Exit (exitFailure)
 
@@ -134,10 +135,9 @@ algebraProperties = do
   original <- make (dim 24) (step 1)
   tile <- make (dim 4) (step 2)
   divided <- require (logicalDivide original tile)
-  forM_ [0 .. layoutSize divided - 1] $ \i -> do
-    originalValue <- require (evaluateFlat original i)
-    dividedValue <- require (evaluateFlat divided i)
-    expectEqual "logical divide semantic map" originalValue dividedValue
+  originalImage <- traverse (require . evaluateFlat original) [0 .. layoutSize original - 1]
+  dividedImage <- traverse (require . evaluateFlat divided) [0 .. layoutSize divided - 1]
+  expectEqual "logical divide preserves image" (sort originalImage) (sort dividedImage)
 
 make :: Shape -> Stride -> IO Layout
 make shape stride = require (layout shape stride)
