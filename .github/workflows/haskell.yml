@@ -1,0 +1,37 @@
+name: Haskell
+
+on:
+  push:
+    branches:
+      - haskell-port
+    paths:
+      - "haskell/**"
+      - ".github/workflows/haskell.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: GHC ${{ matrix.ghc }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        ghc:
+          - "9.6.7"
+          - "9.10.3"
+          - "9.14.1"
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: haskell-actions/setup@v2.11.0
+        with:
+          ghc-version: ${{ matrix.ghc }}
+          cabal-version: "latest"
+      - name: Build with warnings enabled
+        working-directory: haskell
+        run: cabal build all --enable-tests
+      - name: Run semantic tests
+        working-directory: haskell
+        run: cabal test all --test-show-details=direct

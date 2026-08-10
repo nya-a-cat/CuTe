@@ -1,0 +1,28 @@
+cabal-version:      3.0
+name:               cute-hs
+version:            0.1.0.0
+synopsis:           A pure Haskell reference for CuTe integer layout algebra
+license:            Apache-2.0
+build-type:         Simple
+
+library
+  exposed-modules:    NVIDIA.CuTe
+  other-modules:
+      NVIDIA.CuTe.Algebra
+      NVIDIA.CuTe.Internal
+      NVIDIA.CuTe.Layout
+      NVIDIA.CuTe.Shape
+  hs-source-dirs:      src
+  build-depends:       base >=4.18 && <5
+  default-language:    Haskell2010
+  ghc-options:         -Wall -Wcompat
+
+test-suite cute-hs-tests
+  type:                exitcode-stdio-1.0
+  main-is:             Main.hs
+  hs-source-dirs:      test
+  build-depends:
+      base >=4.18 && <5,
+      cute-hs
+  default-language:    Haskell2010
+  ghc-options:         -Wall -Wcompat
