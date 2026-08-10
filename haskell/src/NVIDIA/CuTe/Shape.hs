@@ -76,10 +76,10 @@ commonRefinement a b = do
   refine (Leaf x) (Leaf y)
     | x == y = Right (Leaf x)
     | otherwise = Left (SizeMismatch x y)
-  refine x@(Leaf n) y@(Tuple _)
+  refine (Leaf n) y@(Tuple _)
     | n == shapeSize y = Right y
     | otherwise = Left (SizeMismatch n (shapeSize y))
-  refine x@(Tuple _) y@(Leaf n)
+  refine x@(Tuple _) (Leaf n)
     | shapeSize x == n = Right x
     | otherwise = Left (SizeMismatch (shapeSize x) n)
   refine (Tuple xs) (Tuple ys)
